@@ -1,18 +1,22 @@
 from fastapi import FastAPI
 
+from app.api.v1 import auth_router
+from app.core.config import settings
+
 app = FastAPI(
-    title="MovieVerse API",
-    description="Production-style Movie Streaming Platform API",
-    version="1.0.0",
+    title=settings.app_name,
+    version=settings.app_version,
+)
+
+app.include_router(
+    auth_router,
+    prefix="/api/v1",
 )
 
 
 @app.get("/")
 def root():
-    return {
-        "message": "Welcome to MovieVerse API "
-    }
-
+    return {"message": "MovieVerse API"}
 
 @app.get("/health")
 def health_check():
