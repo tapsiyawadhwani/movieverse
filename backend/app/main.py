@@ -9,6 +9,12 @@ from app.core.config import settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logger import setup_logger
 from app.middleware.logging import logging_middleware
+from app.api.v1 import (
+    admin_router,
+    auth_router,
+    movies_router,
+    users_router,
+)
 
 setup_logger()
 
@@ -36,6 +42,10 @@ app.include_router(
     prefix="/api/v1",
 )
 
+app.include_router(
+    movies_router,
+    prefix="/api/v1",
+)
 
 @app.get("/")
 def root():

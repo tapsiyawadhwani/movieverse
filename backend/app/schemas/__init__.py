@@ -5,7 +5,10 @@ from .auth import (
     TokenResponse,
     UserResponse,
 )
-
+from .auth import *
+from .genre import *
+from .movie import *
+from .user import *
 __all__ = [
     "RegisterRequest",
     "LoginRequest",

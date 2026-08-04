@@ -1,7 +1,8 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app.core.database import Base, get_db
+from app.models.base import Base
+from app.core.database import get_db
 from app.main import app
 from tests.database import TestingSessionLocal, engine
 
