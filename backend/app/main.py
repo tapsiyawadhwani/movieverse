@@ -2,6 +2,11 @@ from fastapi import FastAPI
 
 from app.api.v1 import auth_router, users_router
 from app.core.config import settings
+from app.api.v1 import (
+    admin_router,
+    auth_router,
+    users_router,
+)
 
 app = FastAPI(
     title=settings.app_name,
@@ -18,6 +23,10 @@ app.include_router(
     prefix="/api/v1",
 )
 
+app.include_router(
+    admin_router,
+    prefix="/api/v1",
+)
 
 @app.get("/")
 def root():
