@@ -1,7 +1,8 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.exceptions import AppException
 from app.schemas.auth import (
     LoginRequest,
     RegisterRequest,
@@ -28,14 +29,14 @@ def register(
     service = AuthService(db)
 
     try:
-        user = service.register(request)
-        return user
+        return service.register(request)
 
     except ValueError as exc:
-        raise HTTPException(
+        raise AppException(
+            message=str(exc),
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=str(exc),
         )
+
 
 @router.post(
     "/login",
@@ -51,7 +52,7 @@ def login(
         return service.login(request)
 
     except ValueError as exc:
-        raise HTTPException(
+        raise AppException(
+            message=str(exc),
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail=str(exc),
         )
