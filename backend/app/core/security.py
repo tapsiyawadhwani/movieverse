@@ -34,12 +34,12 @@ def create_access_token(subject: str | Any) -> str:
     )
 
 
-def decode_access_token(token: str) -> dict:
+def decode_access_token(token: str) -> dict | None:
     try:
         return jwt.decode(
             token,
             settings.secret_key,
             algorithms=[settings.algorithm],
         )
-    except JWTError as exc:
-        raise ValueError("Invalid or expired token") from exc
+    except JWTError:
+        return None
