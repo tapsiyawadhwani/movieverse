@@ -2,12 +2,12 @@ import uuid
 
 from sqlalchemy import String
 from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import Mapped, mapped_column
-from sqlalchemy.orm import relationship
-from app.models.base import Base
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.models.base import Base, TimestampMixin
 
 
-class Genre(Base):
+class Genre(Base, TimestampMixin):
     __tablename__ = "genres"
 
     id: Mapped[uuid.UUID] = mapped_column(
@@ -22,8 +22,13 @@ class Genre(Base):
         nullable=False,
     )
 
+    description: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True,
+    )
+
     movies = relationship(
-    "Movie",
-    secondary="movie_genres",
-    back_populates="genres",
+        "Movie",
+        secondary="movie_genres",
+        back_populates="genres",
     )

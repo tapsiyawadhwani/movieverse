@@ -15,6 +15,7 @@ from app.api.v1 import (
     movies_router,
     users_router,
 )
+from app.api.v1 import genres_router
 
 setup_logger()
 
@@ -44,6 +45,11 @@ app.include_router(
 
 app.include_router(
     movies_router,
+    prefix="/api/v1",
+)
+
+app.include_router(
+    genres_router,
     prefix="/api/v1",
 )
 

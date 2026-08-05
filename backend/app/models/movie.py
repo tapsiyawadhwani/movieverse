@@ -1,12 +1,21 @@
 import uuid
 from datetime import date
-from sqlalchemy import Boolean, Date, Float, String, Text
-from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import Mapped, mapped_column
 
-from app.models.base import Base
-from sqlalchemy import Table, Column, ForeignKey
-from sqlalchemy.orm import relationship
+from sqlalchemy import (
+    Boolean,
+    Column,
+    Date,
+    Float,
+    ForeignKey,
+    String,
+    Table,
+    Text,
+)
+from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.models.base import Base, TimestampMixin
+
 
 movie_genres = Table(
     "movie_genres",
@@ -25,7 +34,8 @@ movie_genres = Table(
     ),
 )
 
-class Movie(Base):
+
+class Movie(Base, TimestampMixin):
     __tablename__ = "movies"
 
     id: Mapped[uuid.UUID] = mapped_column(
@@ -45,17 +55,17 @@ class Movie(Base):
     )
 
     release_date: Mapped[date] = mapped_column(
-    Date,
+        Date,
     )
 
     duration: Mapped[int] = mapped_column()
 
     language: Mapped[str] = mapped_column(
-    String(50),
+        String(50),
     )
 
     country: Mapped[str] = mapped_column(
-    String(100),
+        String(100),
     )
 
     poster_url: Mapped[str | None] = mapped_column(
@@ -77,8 +87,9 @@ class Movie(Base):
         Boolean,
         default=False,
     )
+
     genres = relationship(
-    "Genre",
-    secondary=movie_genres,
-    back_populates="movies",
+        "Genre",
+        secondary=movie_genres,
+        back_populates="movies",
     )

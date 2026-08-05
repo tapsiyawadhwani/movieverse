@@ -16,3 +16,8 @@ __all__ = [
     "MessageResponse",
     "UserResponse",
 ]
+from .genre import (
+    GenreCreate,
+    GenreUpdate,
+    GenreResponse,
+)

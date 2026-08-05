@@ -1,7 +1,7 @@
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
-
+from uuid import UUID
 from app.core.database import get_db
 from app.core.security import decode_access_token
 from app.models.user import User
@@ -24,7 +24,7 @@ def get_current_user(
             detail="Invalid or expired token",
         )
 
-    user_id = payload.get("sub")
+    user_id = UUID(payload["sub"])
 
     repository = UserRepository(db)
     user = repository.get_by_id(user_id)
