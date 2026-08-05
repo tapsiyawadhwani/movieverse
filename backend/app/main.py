@@ -16,7 +16,7 @@ from app.api.v1 import (
     users_router,
 )
 from app.api.v1 import genres_router
-
+from app.api.v1 import people_router
 setup_logger()
 
 app = FastAPI(
@@ -50,6 +50,10 @@ app.include_router(
 
 app.include_router(
     genres_router,
+    prefix="/api/v1",
+)
+app.include_router(
+    people_router,
     prefix="/api/v1",
 )
 
