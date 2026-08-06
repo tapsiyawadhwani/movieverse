@@ -1,13 +1,22 @@
 from uuid import UUID
 
 from app.models.movie import Movie
+from app.repositories.genre_repository import GenreRepository
 from app.repositories.movie_repository import MovieRepository
+from app.repositories.person_repository import PersonRepository
 from app.schemas.movie import MovieCreate, MovieUpdate
 
 
 class MovieService:
-    def __init__(self, repository: MovieRepository):
+    def __init__(
+        self,
+        repository: MovieRepository,
+        genre_repository: GenreRepository,
+        person_repository: PersonRepository,
+    ):
         self.repository = repository
+        self.genre_repository = genre_repository
+        self.person_repository = person_repository
 
     def create_movie(self, request: MovieCreate) -> Movie:
         movie = Movie(
@@ -22,12 +31,24 @@ class MovieService:
             is_featured=request.is_featured,
         )
 
+        if request.genre_ids:
+            movie.genres = [
+                self.genre_repository.get_by_id(genre_id)
+                for genre_id in request.genre_ids
+            ]
+
+        if request.person_ids:
+            movie.people = [
+                self.person_repository.get_by_id(person_id)
+                for person_id in request.person_ids
+            ]
+
         return self.repository.create(movie)
 
     def get_movie(self, movie_id: UUID) -> Movie:
         movie = self.repository.get_by_id(movie_id)
 
-        if not movie:
+        if movie is None:
             raise ValueError("Movie not found")
 
         return movie
@@ -44,8 +65,23 @@ class MovieService:
 
         update_data = request.model_dump(exclude_unset=True)
 
+        genre_ids = update_data.pop("genre_ids", None)
+        person_ids = update_data.pop("person_ids", None)
+
         for key, value in update_data.items():
             setattr(movie, key, value)
+
+        if genre_ids is not None:
+            movie.genres = [
+                self.genre_repository.get_by_id(genre_id)
+                for genre_id in genre_ids
+            ]
+
+        if person_ids is not None:
+            movie.people = [
+                self.person_repository.get_by_id(person_id)
+                for person_id in person_ids
+            ]
 
         return self.repository.update(movie)
 

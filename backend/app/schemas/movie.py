@@ -15,6 +15,9 @@ class MovieCreate(BaseModel):
     trailer_url: str | None = None
     is_featured: bool = False
 
+    genre_ids: list[UUID] = []
+    person_ids: list[UUID] = []
+
 
 class MovieUpdate(BaseModel):
     title: str | None = None
@@ -26,6 +29,9 @@ class MovieUpdate(BaseModel):
     poster_url: str | None = None
     trailer_url: str | None = None
     is_featured: bool | None = None
+
+    genre_ids: list[UUID] | None = None
+    person_ids: list[UUID] | None = None
 
 
 class MovieResponse(BaseModel):

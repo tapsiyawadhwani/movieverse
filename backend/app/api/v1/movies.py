@@ -10,7 +10,9 @@ from app.dependencies.auth import (
     get_current_user,
 )
 from app.models.user import User
+from app.repositories.genre_repository import GenreRepository
 from app.repositories.movie_repository import MovieRepository
+from app.repositories.person_repository import PersonRepository
 from app.schemas.movie import (
     MovieCreate,
     MovieResponse,
@@ -24,6 +26,14 @@ router = APIRouter(
 )
 
 
+def get_movie_service(db: Session) -> MovieService:
+    return MovieService(
+        MovieRepository(db),
+        GenreRepository(db),
+        PersonRepository(db),
+    )
+
+
 @router.post(
     "",
     response_model=MovieResponse,
@@ -34,7 +44,7 @@ def create_movie(
     db: Session = Depends(get_db),
     _: User = Depends(get_admin_user),
 ):
-    service = MovieService(MovieRepository(db))
+    service = get_movie_service(db)
 
     try:
         return service.create_movie(request)
@@ -53,7 +63,7 @@ def get_movies(
     db: Session = Depends(get_db),
     _: User = Depends(get_current_user),
 ):
-    service = MovieService(MovieRepository(db))
+    service = get_movie_service(db)
     return service.get_movies()
 
 
@@ -66,7 +76,7 @@ def get_movie(
     db: Session = Depends(get_db),
     _: User = Depends(get_current_user),
 ):
-    service = MovieService(MovieRepository(db))
+    service = get_movie_service(db)
 
     try:
         return service.get_movie(movie_id)
@@ -87,7 +97,7 @@ def update_movie(
     db: Session = Depends(get_db),
     _: User = Depends(get_admin_user),
 ):
-    service = MovieService(MovieRepository(db))
+    service = get_movie_service(db)
 
     try:
         return service.update_movie(movie_id, request)
@@ -107,7 +117,7 @@ def delete_movie(
     db: Session = Depends(get_db),
     _: User = Depends(get_admin_user),
 ):
-    service = MovieService(MovieRepository(db))
+    service = get_movie_service(db)
 
     try:
         service.delete_movie(movie_id)
