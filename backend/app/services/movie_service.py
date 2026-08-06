@@ -53,8 +53,25 @@ class MovieService:
 
         return movie
 
-    def get_movies(self) -> list[Movie]:
-        return self.repository.get_all()
+    def get_movies(
+        self,
+        search: str | None = None,
+        language: str | None = None,
+        country: str | None = None,
+        featured: bool | None = None,
+        sort: str | None = None,
+        page: int = 1,
+        size: int = 10,
+    ) -> list[Movie]:
+        return self.repository.get_all(
+            search=search,
+            language=language,
+            country=country,
+            featured=featured,
+            sort=sort,
+            page=page,
+            size=size,
+        )
 
     def update_movie(
         self,

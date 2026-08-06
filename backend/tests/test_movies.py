@@ -190,3 +190,123 @@ def test_create_movie_without_token():
     )
 
     assert response.status_code == 401
+
+def test_search_movies():
+    email = create_admin()
+    token = get_admin_token(email)
+
+    create_movie(token)
+
+    response = client.get(
+        "/api/v1/movies?search=Inter",
+        headers={
+            "Authorization": f"Bearer {token}",
+        },
+    )
+
+    assert response.status_code == 200
+    assert len(response.json()) >= 1
+
+
+def test_filter_by_language():
+    email = create_admin()
+    token = get_admin_token(email)
+
+    create_movie(token)
+
+    response = client.get(
+        "/api/v1/movies?language=English",
+        headers={
+            "Authorization": f"Bearer {token}",
+        },
+    )
+
+    assert response.status_code == 200
+    assert len(response.json()) >= 1
+
+
+def test_filter_by_country():
+    email = create_admin()
+    token = get_admin_token(email)
+
+    create_movie(token)
+
+    response = client.get(
+        "/api/v1/movies?country=USA",
+        headers={
+            "Authorization": f"Bearer {token}",
+        },
+    )
+
+    assert response.status_code == 200
+    assert len(response.json()) >= 1
+
+
+def test_filter_featured():
+    email = create_admin()
+    token = get_admin_token(email)
+
+    response = client.post(
+        "/api/v1/movies",
+        headers={
+            "Authorization": f"Bearer {token}",
+        },
+        json={
+            "title": "Featured Movie",
+            "description": "Featured",
+            "release_date": "2024-01-01",
+            "duration": 120,
+            "language": "English",
+            "country": "USA",
+            "poster_url": None,
+            "trailer_url": None,
+            "is_featured": True,
+            "genre_ids": [],
+            "person_ids": [],
+        },
+    )
+
+    assert response.status_code == 201
+
+    response = client.get(
+        "/api/v1/movies?featured=true",
+        headers={
+            "Authorization": f"Bearer {token}",
+        },
+    )
+
+    assert response.status_code == 200
+    assert any(movie["is_featured"] for movie in response.json())
+
+
+def test_pagination():
+    email = create_admin()
+    token = get_admin_token(email)
+
+    create_movie(token)
+
+    response = client.get(
+        "/api/v1/movies?page=1&size=1",
+        headers={
+            "Authorization": f"Bearer {token}",
+        },
+    )
+
+    assert response.status_code == 200
+    assert len(response.json()) <= 1
+
+
+def test_sort_by_release_date():
+    email = create_admin()
+    token = get_admin_token(email)
+
+    create_movie(token)
+
+    response = client.get(
+        "/api/v1/movies?sort=release_date",
+        headers={
+            "Authorization": f"Bearer {token}",
+        },
+    )
+
+    assert response.status_code == 200

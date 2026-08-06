@@ -60,12 +60,27 @@ def create_movie(
     response_model=list[MovieResponse],
 )
 def get_movies(
+    search: str | None = None,
+    language: str | None = None,
+    country: str | None = None,
+    featured: bool | None = None,
+    sort: str | None = None,
+    page: int = 1,
+    size: int = 10,
     db: Session = Depends(get_db),
     _: User = Depends(get_current_user),
 ):
     service = get_movie_service(db)
-    return service.get_movies()
 
+    return service.get_movies(
+        search=search,
+        language=language,
+        country=country,
+        featured=featured,
+        sort=sort,
+        page=page,
+        size=size,
+    )
 
 @router.get(
     "/{movie_id}",
