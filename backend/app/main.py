@@ -1,22 +1,19 @@
 from fastapi import FastAPI
-
+import app.models
 from app.api.v1 import (
     admin_router,
     auth_router,
     users_router,
+    movies_router,
 )
 from app.core.config import settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logger import setup_logger
 from app.middleware.logging import logging_middleware
-from app.api.v1 import (
-    admin_router,
-    auth_router,
-    movies_router,
-    users_router,
-)
 from app.api.v1 import genres_router
 from app.api.v1 import people_router
+from app.api.v1 import reviews_router
+
 setup_logger()
 
 app = FastAPI(
@@ -54,6 +51,10 @@ app.include_router(
 )
 app.include_router(
     people_router,
+    prefix="/api/v1",
+)
+app.include_router(
+    reviews_router,
     prefix="/api/v1",
 )
 

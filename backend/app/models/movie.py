@@ -35,6 +35,24 @@ movie_genres = Table(
 )
 
 
+movie_people = Table(
+    "movie_people",
+    Base.metadata,
+    Column(
+        "movie_id",
+        UUID(as_uuid=True),
+        ForeignKey("movies.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+    Column(
+        "person_id",
+        UUID(as_uuid=True),
+        ForeignKey("people.id", ondelete="CASCADE"),
+        primary_key=True,
+    ),
+)
+
+
 class Movie(Base, TimestampMixin):
     __tablename__ = "movies"
 
@@ -92,4 +110,16 @@ class Movie(Base, TimestampMixin):
         "Genre",
         secondary=movie_genres,
         back_populates="movies",
+    )
+
+    people = relationship(
+        "Person",
+        secondary="movie_people",
+        back_populates="movies",
+    )
+
+    reviews = relationship(
+        "Review",
+        back_populates="movie",
+        cascade="all, delete-orphan",
     )

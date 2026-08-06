@@ -3,7 +3,7 @@ from datetime import date
 
 from sqlalchemy import Date, String, Text
 from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
 
@@ -35,4 +35,10 @@ class Person(Base):
     profile_image: Mapped[str | None] = mapped_column(
         String(500),
         nullable=True,
+    )
+
+    movies = relationship(
+        "Movie",
+        secondary="movie_people",
+        back_populates="people",
     )
