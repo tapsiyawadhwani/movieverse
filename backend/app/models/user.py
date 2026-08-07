@@ -57,3 +57,8 @@ class User(Base, TimestampMixin):
     back_populates="user",
     cascade="all, delete-orphan",
     )
+    watchlist = relationship(
+    "Watchlist",
+    back_populates="user",
+    cascade="all, delete-orphan",
+    )

@@ -4,6 +4,8 @@ from .movie import Movie
 from .genre import Genre
 from .person import Person
 from .refresh_token import RefreshToken
+from app.models.watchlist import Watchlist
+
 __all__ = [
     "Base",
     "User",

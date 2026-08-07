@@ -93,3 +93,8 @@ class Movie(Base, TimestampMixin):
         secondary=movie_genres,
         back_populates="movies",
     )
+    watchlists = relationship(
+    "Watchlist",
+    back_populates="movie",
+    cascade="all, delete-orphan",
+    )
