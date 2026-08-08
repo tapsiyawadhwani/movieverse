@@ -13,6 +13,7 @@ from app.core.config import settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logger import setup_logger
 from app.middleware.logging import logging_middleware
+from app.api.v1.review import router as review_router
 
 setup_logger()
 
@@ -59,7 +60,10 @@ app.include_router(
     watchlist_router,
     prefix="/api/v1",
 )
-
+app.include_router(
+    review_router,
+    prefix="/api/v1",
+)
 
 @app.get("/")
 def root():

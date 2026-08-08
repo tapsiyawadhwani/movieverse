@@ -11,7 +11,7 @@ from sqlalchemy import (
     Table,
     Text,
 )
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, TimestampMixin
@@ -22,13 +22,13 @@ movie_genres = Table(
     Base.metadata,
     Column(
         "movie_id",
-        UUID(as_uuid=True),
+        Uuid,
         ForeignKey("movies.id", ondelete="CASCADE"),
         primary_key=True,
     ),
     Column(
         "genre_id",
-        UUID(as_uuid=True),
+        Uuid,
         ForeignKey("genres.id", ondelete="CASCADE"),
         primary_key=True,
     ),
@@ -39,9 +39,9 @@ class Movie(Base, TimestampMixin):
     __tablename__ = "movies"
 
     id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True),
-        primary_key=True,
-        default=uuid.uuid4,
+    Uuid,
+    primary_key=True,
+    default=uuid.uuid4,
     )
 
     title: Mapped[str] = mapped_column(
@@ -95,6 +95,11 @@ class Movie(Base, TimestampMixin):
     )
     watchlists = relationship(
     "Watchlist",
+    back_populates="movie",
+    cascade="all, delete-orphan",
+    )
+    reviews = relationship(
+    "Review",
     back_populates="movie",
     cascade="all, delete-orphan",
     )
